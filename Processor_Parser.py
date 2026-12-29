@@ -1,3 +1,8 @@
+def from_bits(bits):
+    """Read a 32-bit pattern such as 0xDEADBEEF as the signed number it stands for."""
+    bits &= 0xFFFFFFFF
+    return bits - 2**32 if bits & 0x80000000 else bits
+
 class Parser: 
     def __init__(self, value):
         min_int32 = -(2**31)

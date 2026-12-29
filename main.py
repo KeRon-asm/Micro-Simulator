@@ -10,6 +10,7 @@ The hierarchy rule  SSD > DRAM > L3 > L2 > L1  is enforced automatically.
 """
 
 from Memory_Hierarchy_Simulation import MemoryHierarchy
+from Processor_Parser import from_bits
 
 # ──────────────────────────────────────────────────────────────────────────────
 # 1. CONFIGURATION
@@ -48,7 +49,7 @@ print()
 sim = MemoryHierarchy(**CONFIG)
 
 # Generate 20 fake 32-bit instructions to pre-load into SSD
-program = [0xADD10001 + i * 0x1000 for i in range(20)]
+program = [from_bits(0xADD10001 + i * 0x1000) for i in range(20)]
 sim.load_ssd(program)
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -70,7 +71,7 @@ sim.read(0)
 sim.read(5)
 
 # --- Write a new instruction to addr 10 ---
-sim.write(10, 0xDEADBEEF)
+sim.write(10, from_bits(0xDEADBEEF))
 
 # --- Read addr 10 → should hit L1 ---
 sim.read(10)

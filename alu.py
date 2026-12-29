@@ -22,8 +22,8 @@ class ALU:
 
         # Inversion of input_a — controlled via invert_a signal (encodes NOT)
         if invert_a:
-            input_a = (~input_a) & mask
-            self._log(f"  ALU: invert_a=1, ~A = 0x{input_a:08X}")
+            input_a = ~input_a  # stays signed, so the parser does not mistake it for an overflow
+            self._log(f"  ALU: invert_a=1, ~A = 0x{input_a & mask:08X}")
 
         if alu_op == 0:
             raw    = input_a & input_b
@@ -37,7 +37,7 @@ class ALU:
         self.result, ovf, sat = p.get_output("DEC")
         self.zero_flag = 1 if self.result == 0 else 0
 
-        self._log(f"  ALU: {op_str}(0x{input_a:08X}, 0x{input_b:08X})"
+        self._log(f"  ALU: {op_str}(0x{input_a & mask:08X}, 0x{input_b & mask:08X})"
                   f" = 0x{raw & mask:08X}  O:{ovf} S:{sat} Zero:{self.zero_flag}")
         return self.result, self.zero_flag
 
